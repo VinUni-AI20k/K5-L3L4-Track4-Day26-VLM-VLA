@@ -12,13 +12,13 @@ Một policy VLA đề xuất **action chunk** (8 bước dịch chuyển, chạ
 Bạn đo bằng thí nghiệm, trong mô phỏng 2D và trên tay Franka Panda trong MuJoCo, chọn cấu hình trên seed tuning và báo số trên seed eval.
 
 <p align="center">
-  <img src="docs/media/arm_lift.gif" alt="Tay Franka Panda trong MuJoCo nhấc khối đỏ, cột xanh đứng cạnh đường tiếp cận" width="480">
+  <img src="docs/media/arm_closedloop.gif" alt="Tay Franka Panda trong MuJoCo chạy vòng kín TN C: K mẫu chunk, vùng cấm quanh cột, người vận hành cầm lái khi K mẫu bất đồng hoặc guard từ chối" width="560">
 </p>
 <p align="center">
   <img src="docs/media/arm_overhead_detections.png" alt="Camera RGB-D nhìn từ trên: khung phát hiện khối đỏ và cột xanh, bên phải là ảnh độ sâu" width="640">
 </p>
 
-Ảnh và clip là **mô phỏng** MuJoCo, chuyển động là kế hoạch của teacher script, không phải vòng kín có guard của TN C. Xem [docs/media/README.md](docs/media/README.md).
+Clip trên là **vòng kín TN C** chạy lại từ bản tham chiếu (seed 3, τ 0,02, guard bật): mỗi chu kỳ policy đề xuất K = 5 mẫu chunk 8 bước. Đường xanh là mẫu được chạy, đường đỏ là mẫu bị bỏ; hình trụ mờ là vùng cấm guard kiểm (cột nhận thức được + bán kính thân tay + biên). Bản MP4 1280×720: [`arm_closedloop.mp4`](docs/media/arm_closedloop.mp4). Ảnh camera trên cao là thứ duy nhất robot thấy. Tất cả là **mô phỏng** MuJoCo, chỉ minh hoạ, không phải kết quả thí nghiệm. Clip cũ [`arm_lift.gif`](docs/media/arm_lift.gif) chỉ là kế hoạch teacher script, không có guard. Xem [docs/media/README.md](docs/media/README.md).
 
 <p align="center">
   <img src="docs/media/sim2d_cases.png" alt="Ba lượt trong mô phỏng 2D: K mẫu bất đồng dẫn tới takeover; guard bắt bước giật quá nhanh; lỗi trôi hướng, người sửa rồi trả quyền" width="760">
