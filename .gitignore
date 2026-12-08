@@ -1,0 +1,19 @@
+# environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+MUJOCO_LOG.TXT
+src/robot/.cache/
+src/robot/outputs/
+
+# large or generated media, except the lab's own docs
+*.mp4
+*.npz
+*.npy
+!src/robot/docs/media/*.mp4
+
+# local secrets
+.env
+.env.*

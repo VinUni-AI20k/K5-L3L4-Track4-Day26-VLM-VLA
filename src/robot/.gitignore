@@ -1,0 +1,8 @@
+# Menagerie Panda model fetched at runtime (robot_lab/sim/models.py), ~33 MB
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/
+.env
+MUJOCO_LOG.TXT
