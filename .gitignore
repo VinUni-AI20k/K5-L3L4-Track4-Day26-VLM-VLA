@@ -13,6 +13,7 @@ src/robot/outputs/
 *.npz
 *.npy
 !src/robot/docs/media/*.mp4
+!src/av/docs/media/*.mp4
 
 # local secrets
 .env
