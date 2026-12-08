@@ -16,6 +16,16 @@ Bạn viết **bộ giám sát** đứng giữa hai hệ:
 
 Bạn chọn cấu hình trên 5 seed tuning và báo số trên 5 seed eval.
 
+<p align="center">
+  <img src="docs/media/av_sim_takeover.gif" alt="AV-SIM camera bám theo: guard từ chối đề xuất sang phải vì không có làn, người lái cầm lái; sau đó K mẫu bất đồng vượt τ, người lái cầm lái lần nữa rồi trả quyền cho hệ 2" width="600">
+</p>
+
+<p align="center">
+  <img src="docs/media/av_timeline.png" alt="Cả lượt chạy: dải quyền điều khiển, tốc độ với các lần guard từ chối, và độ bất đồng K mẫu của từng đề xuất so với τ" width="760">
+</p>
+
+Một lượt của bản tham chiếu (seed 1896718849, τ 0,4, guard mặc định, `replan`) phát lại trong trình xem AI20K-AV-SIM; clip 15 s (tua 2×, t = 2–33 s): [`av_sim_takeover.mp4`](docs/media/av_sim_takeover.mp4). Biểu đồ dưới: xanh là hệ 2 lái, cam là người lái; vạch đỏ là lần guard từ chối. Đây là hình **mô phỏng** minh hoạ, không phải đáp án: số của bạn theo seed MSSV sẽ khác.
+
 ## Phần nào là mô phỏng (ghi vào báo cáo)
 
 | Thay thế | Trong lab | Vẫn chưa phải |

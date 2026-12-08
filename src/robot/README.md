@@ -20,6 +20,12 @@ Bạn đo bằng thí nghiệm, trong mô phỏng 2D và trên tay Franka Panda 
 
 Ảnh và clip là **mô phỏng** MuJoCo, chuyển động là kế hoạch của teacher script, không phải vòng kín có guard của TN C. Xem [docs/media/README.md](docs/media/README.md).
 
+<p align="center">
+  <img src="docs/media/sim2d_cases.png" alt="Ba lượt trong mô phỏng 2D: K mẫu bất đồng dẫn tới takeover; guard bắt bước giật quá nhanh; lỗi trôi hướng, người sửa rồi trả quyền" width="760">
+</p>
+
+Phần 2D (TODO 1–9, TN A, B, E): K mẫu chunk của toy VLA, vật cản thật và vật cản nhận thức được, đường đi tô theo người cầm quyền. Bản động: [`sim2d_episode.gif`](docs/media/sim2d_episode.gif). Hình vẽ từ bản tham chiếu, chỉ minh hoạ.
+
 ## Phần nào là mô phỏng (ghi vào báo cáo)
 
 Lab cố ý dùng bốn thứ thay thế để chạy được trên mọi máy. Mỗi thứ có một phần bonus đưa nó gần thực tế hơn, và vẫn còn giới hạn:

@@ -18,3 +18,14 @@ Seed 1. The post is placed beside the approach path, which is how experiment C p
 - **The motion is the scripted teacher plan** (`robot_lab/sim/teacher.py`), from a perceived cube centre. It is not a learned VLA policy, and it is not the guarded closed loop of experiments C/C2. Takeover labels do not appear here.
 - **Perception is colour thresholding plus depth** (`robot_lab/sim/perception.py`), not a learned detector.
 - **The post radius seen from depth is biased upward**: 4.2 cm here versus the true 3.0 cm, because the cylinder's side is visible in perspective. The keep-out margin in experiment B exists for errors like this.
+
+## 2D simulation (`sim2d_*`)
+
+Regenerate with `python3 coach/render_robot_media.py` (coach repo only, needs the reference solution).
+
+| File | Content |
+|---|---|
+| `sim2d_cases.png` | Three 2D episodes: seed 2, the K samples disagree and the operator takes over; seed 5, the guard rejects a jerky (too fast) chunk; seed 7, a heading-drift fault, the operator repairs and hands back. Each panel shows the K sampled chunks, true versus perceived obstacles, and the path coloured by who had authority. |
+| `sim2d_episode.gif` | Seed 2 animated, one frame per step. |
+
+Same caveats as above: the policy is the toy VLA of `robot_lab/world.py`, the operator is a scripted planner, and these come from the reference solution, so they are illustrations, not results.

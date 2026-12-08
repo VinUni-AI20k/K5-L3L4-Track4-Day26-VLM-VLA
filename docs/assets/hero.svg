@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
+  <title id="t">AI20K · Track 4 · Day 26 · VLM/VLA có người giám sát</title>
+  <desc id="d">Hai nhánh: robot với policy kiểu VLA (2D numpy và tay Franka MuJoCo) hoặc xe lái hai hệ trên AI20K-AV-SIM. Bạn viết guard, cổng độ bất định, takeover, trao quyền lại và nhãn quyền theo khung. Ba giờ, chỉ cần CPU.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12335f"/><stop offset="0.55" stop-color="#2e548a"/><stop offset="1" stop-color="#3f73b3"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.3" r="0.5">
+      <stop offset="0" stop-color="#9fd3f3" stop-opacity="0.35"/><stop offset="1" stop-color="#9fd3f3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#glow)"/>
+  <!-- authority strip: policy (blue) / human (orange) segments -->
+  <g opacity="0.55">
+    <rect x="560" y="262" width="70" height="10" rx="3" fill="#9fd3f3"/>
+    <rect x="634" y="262" width="34" height="10" rx="3" fill="#f0b46a"/>
+    <rect x="672" y="262" width="58" height="10" rx="3" fill="#9fd3f3"/>
+    <rect x="734" y="262" width="22" height="10" rx="3" fill="#f0b46a"/>
+    <rect x="760" y="262" width="40" height="10" rx="3" fill="#9fd3f3"/>
+  </g>
+  <!-- K samples fanning out, one rejected -->
+  <g fill="none" stroke-width="2">
+    <path d="M600 230 C 640 200, 680 190, 730 170" stroke="#ffffff" stroke-opacity="0.35"/>
+    <path d="M600 230 C 640 205, 690 200, 740 192" stroke="#ffffff" stroke-opacity="0.3"/>
+    <path d="M600 230 C 640 215, 690 214, 736 214" stroke="#ffffff" stroke-opacity="0.25"/>
+    <path d="M600 230 C 640 190, 670 160, 700 130" stroke="#f0b46a" stroke-opacity="0.55" stroke-dasharray="6 5"/>
+    <circle cx="600" cy="230" r="6" fill="#9fd3f3" fill-opacity="0.5" stroke="none"/>
+  </g>
+  <g stroke="#f0b46a" stroke-opacity="0.7" stroke-width="3">
+    <path d="M692 122 l16 16 M708 122 l-16 16"/>
+  </g>
+  <g font-family="'Be Vietnam Pro','Inter','Segoe UI',Arial,sans-serif" fill="#ffffff">
+    <text x="64" y="78" font-size="20" font-weight="600" letter-spacing="3" fill="#9fd3f3">AI20K · TRACK 4 · DAY 26</text>
+    <text x="64" y="148" font-size="54" font-weight="800">VLM/VLA</text>
+    <text x="64" y="200" font-size="40" font-weight="700">có người giám sát</text>
+    <text x="64" y="252" font-size="20" fill="#dbeaf7">Guard · độ bất định · takeover · trao quyền lại · nhãn quyền</text>
+  </g>
+  <g font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="18" font-weight="600" fill="#12335f">
+    <rect x="840" y="72" width="380" height="52" rx="10" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="864" y="105">Nhánh Robot · 2D + tay Franka MuJoCo</text>
+    <rect x="840" y="136" width="380" height="52" rx="10" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="864" y="169">Nhánh AV · lái hai hệ trên AV-SIM</text>
+    <rect x="840" y="200" width="380" height="52" rx="10" fill="#ffffff" fill-opacity="0.92"/>
+    <text x="864" y="233">3 giờ · chỉ cần CPU · offline</text>
+  </g>
+  <rect x="0" y="312" width="1280" height="8" fill="#c83538"/>
+</svg>
