@@ -1,6 +1,6 @@
 # Day 26 · Nhánh AV · Lái xe hai hệ có người giám sát: guard, độ bất định và trao quyền
 
-**CS11 VLM/VLA · Bài cá nhân · CPU laptop, không cần GPU, không cần tải gì.** Hạn mặc định 23:59 12/12/2026 (UTC+7).
+**CS11 VLM/VLA · Bài cá nhân · Chạy trên CPU laptop.** Simulator có sẵn trong repo. Cài NumPy và pytest theo [Bước 0](#bước-0--cài-đặt-5-phút). Hạn mặc định 23:59 12/12/2026 (UTC+7).
 
 Xe chạy trên `drive_course` của **AI20K-AV-SIM** (tác giả: anh Mậu Dũng). Đường cao tốc cong 3 làn, có xe cắt làn, xe tải đứng yên và xe vượt bên trái. Hai hệ cùng lái một xe:
 
@@ -47,7 +47,7 @@ cd src/av
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python run_all.py check --mssv 2xxxxxxx
+python run_all.py check
 ```
 
 Windows PowerShell:
@@ -55,9 +55,12 @@ Windows PowerShell:
 ```powershell
 cd src\av
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe run_all.py check --mssv 2xxxxxxx
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python run_all.py check
 ```
+
+Nếu PowerShell chặn `Activate.ps1`, dùng `.\.venv\Scripts\python.exe` thay cho `python` trong mọi lệnh của nhánh, kể cả khi chạy test và bộ kiểm trước khi nộp. Mở terminal mới thì kích hoạt lại `.venv`.
 
 Chỉ cần numpy và pytest. Mô phỏng AV-SIM đã chép sẵn vào `avsim/`, không cần mạng. `check` in phiên bản và TODO nào đã chạy được. Trên bản đề, mọi TODO báo "chưa làm": bình thường.
 
@@ -95,22 +98,24 @@ Mọi thí nghiệm nhận `--mssv`; seed sinh từ MSSV. A và B chọn cấu h
 | F (bonus) | `jerk` | Jerk tại chỗ đổi quyền, có và không có `blend_switch` | P4 |
 | B+ (bonus) | `guard --fallback` | Guard từ chối thì giảm tốc trong làn thay vì gọi người | P2, P4 |
 
-Cả bộ thí nghiệm chạy dưới 1 phút trên laptop.
+Bốn thí nghiệm chính mất khoảng 7 phút trong lượt QA trên Windows. Thời gian phụ thuộc vào CPU. Dành thêm vài phút để chạy lại kết quả bằng bộ kiểm trước khi nộp.
 
 ### Trình tự
 
+Thay `MSSV_CUA_BAN` bằng MSSV thật và thay câu dự đoán mẫu bằng dự đoán của bạn. Mỗi dự đoán cần ít nhất 40 ký tự, nêu chỉ số, điều kiện và lý do.
+
 ```sh
-python run_all.py predict A "Hạ tau sẽ ... vì ..." --mssv 2xxxxxxx
-python run_all.py tau --mssv 2xxxxxxx
-python run_all.py predict B "..." --mssv 2xxxxxxx
-python run_all.py guard --mssv 2xxxxxxx
-python run_all.py predict C "..." --mssv 2xxxxxxx
-python run_all.py stale --mssv 2xxxxxxx
-python run_all.py predict E "..." --mssv 2xxxxxxx
-python run_all.py handback --mssv 2xxxxxxx
+python run_all.py predict A "Khi hạ tau, số takeover mỗi lượt có thể tăng vì cổng từ chối thêm đề xuất bất đồng." --mssv MSSV_CUA_BAN
+python run_all.py tau --mssv MSSV_CUA_BAN
+python run_all.py predict B "Khi tắt cổng bất định, kiểm tra làn có thể giảm va chạm vì đề xuất đổi làn nguy hiểm bị từ chối." --mssv MSSV_CUA_BAN
+python run_all.py guard --mssv MSSV_CUA_BAN
+python run_all.py predict C "Ở độ trễ cao, bật cổng tuổi quan sát có thể tăng thời gian người lái điều khiển vì đề xuất cũ bị từ chối." --mssv MSSV_CUA_BAN
+python run_all.py stale --mssv MSSV_CUA_BAN
+python run_all.py predict E "Sau takeover lúc đường đông, lập kế hoạch lại có thể giảm số lần bị guard từ chối khi trả quyền." --mssv MSSV_CUA_BAN
+python run_all.py handback --mssv MSSV_CUA_BAN
 ```
 
-Bonus: `python run_all.py window|jerk --mssv ...`, `guard --fallback`.
+Với bonus, chọn lệnh `window`, `jerk` hoặc `guard --fallback` và truyền `--mssv` như trên. Xem [cách chạy lại từng bonus](SUBMISSION.md#chạy-lại-sau-khi-sửa-code).
 
 ## Lịch buổi học (3 giờ)
 
@@ -137,7 +142,7 @@ Viết `report/individual/<MSSV>_<HoTen>.md` theo [mẫu AV](../../report/indivi
 | `python run_all.py predict A\|B\|C\|E "..." --mssv ...` | Ghi dự đoán trước thí nghiệm |
 | `python run_all.py tau\|guard\|stale\|handback --mssv ...` | TN A, B, C, E |
 | `python run_all.py window\|jerk --mssv ...` | Bonus D, F |
-| `python run_all.py all --mssv ... [--fallback --bonus]` | Chạy lại toàn bộ sau khi sửa code |
+| `python run_all.py all --mssv ... [--fallback --bonus]` | Chạy lại phần bắt buộc. `--fallback` thêm B+. `--bonus` chạy cả D và F |
 | `python -m pytest -q` | Test TODO |
 | `python verify.py --rerun` | Kiểm tra trước khi nộp |
 

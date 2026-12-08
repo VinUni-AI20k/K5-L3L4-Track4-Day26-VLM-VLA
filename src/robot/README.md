@@ -57,14 +57,17 @@ Windows PowerShell:
 ```powershell
 cd src\robot
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe run_all.py fetch-models
-.\.venv\Scripts\python.exe run_all.py check
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python run_all.py fetch-models
+python run_all.py check
 ```
 
-`fetch-models` tải model Panda từ MuJoCo Menagerie một lần (khoảng 33 MB, commit cố định, kiểm hash) vào `src/robot/.cache/`. Đây là lần duy nhất cần mạng. Nếu mạng phòng lab chậm, coach có thể chép sẵn thư mục `.cache/menagerie` và đặt biến `ROBOT_LAB_MODELS` trỏ tới đó.
+Nếu PowerShell chặn `Activate.ps1`, dùng `.\.venv\Scripts\python.exe` thay cho `python` trong mọi lệnh của nhánh, kể cả khi chạy test và bộ kiểm trước khi nộp. Mở terminal mới thì kích hoạt lại `.venv`.
 
-`check` in phiên bản numpy/mujoco và TODO nào đã chạy được. Trên starter, mọi TODO báo "chưa làm": bình thường.
+`fetch-models` tải model Panda từ MuJoCo Menagerie một lần (khoảng 33 MB, commit cố định, kiểm hash) vào `src/robot/.cache/`. Nếu mạng phòng lab chậm, coach có thể chép sẵn thư mục `.cache/menagerie` và đặt biến `ROBOT_LAB_MODELS` trỏ tới đó. Lệnh `check` kiểm tra import các thư viện của TN C. Các bước mô phỏng có thể chạy ngoại tuyến sau khi cài thư viện và tải model.
+
+`check` in phiên bản Python và NumPy, trạng thái TODO và kết quả import thư viện TN C. Trên starter, mọi TODO báo "chưa làm".
 
 ## TODO (sửa duy nhất `robot_lab/solution.py`)
 
@@ -100,22 +103,24 @@ Mọi thí nghiệm nhận `--mssv`; seed sinh từ MSSV. A, B, C chọn cấu h
 | F (bonus) | `jerk` | Jerk tại chỗ đổi quyền so với biên chunk thường | P4 |
 | G (bonus) | `latency` | Trễ từ chi phí đo trên CPU của bạn so với một số báo cáo (SmolVLA trên Jetson Orin) | P2 |
 
-Lần đầu `arm` mất khoảng 20 giây trên laptop. Các thí nghiệm 2D xong trong vài giây.
+TN C/C2 trên MuJoCo mất khoảng 4–5 phút trong lượt QA trên Windows. Thời gian phụ thuộc vào CPU. Các thí nghiệm 2D chạy nhanh hơn.
 
 ### Trình tự
 
+Thay `MSSV_CUA_BAN` bằng MSSV thật và thay câu dự đoán mẫu bằng dự đoán của bạn. Mỗi dự đoán cần ít nhất 40 ký tự, nêu chỉ số, điều kiện và lý do.
+
 ```sh
-python run_all.py predict A "Hạ tau sẽ ... vì ..." --mssv 2xxxxxxx
-python run_all.py tau --mssv 2xxxxxxx
-python run_all.py predict B "..." --mssv 2xxxxxxx
-python run_all.py margin --mssv 2xxxxxxx
-python run_all.py predict C "..." --mssv 2xxxxxxx
-python run_all.py arm --mssv 2xxxxxxx
-python run_all.py predict E "..." --mssv 2xxxxxxx
-python run_all.py handback --mssv 2xxxxxxx
+python run_all.py predict A "Khi hạ tau, số takeover mỗi lượt có thể tăng vì nhiều chunk vượt ngưỡng bất định." --mssv MSSV_CUA_BAN
+python run_all.py tau --mssv MSSV_CUA_BAN
+python run_all.py predict B "Khi tăng biên của guard, số va chạm có thể giảm vì các chunk sát vật cản bị từ chối sớm hơn." --mssv MSSV_CUA_BAN
+python run_all.py margin --mssv MSSV_CUA_BAN
+python run_all.py predict C "Guard xét thân tay có thể giảm va chạm với cột vì khoảng hở cần tính cả bán kính thân tay." --mssv MSSV_CUA_BAN
+python run_all.py arm --mssv MSSV_CUA_BAN
+python run_all.py predict E "Khi đích dời trong takeover, lập kế hoạch lại có thể tăng số lượt tới đích vì robot nhận lại vị trí đích." --mssv MSSV_CUA_BAN
+python run_all.py handback --mssv MSSV_CUA_BAN
 ```
 
-Bonus: `python run_all.py ensemble|jerk|latency --mssv ...`, `margin --repair`, `handback --operator`.
+Với bonus, chọn lệnh `ensemble`, `jerk`, `latency`, `margin --repair` hoặc `handback --operator` và truyền `--mssv` như trên. Xem [cách chạy lại từng bonus](SUBMISSION.md#chạy-lại-sau-khi-sửa-code).
 
 ## Lịch buổi học (3 giờ)
 
@@ -144,7 +149,7 @@ Viết `report/individual/<MSSV>_<HoTen>.md` theo [mẫu Robot](../../report/ind
 | `python run_all.py predict A\|B\|C\|E "..." --mssv ...` | Ghi dự đoán trước thí nghiệm |
 | `python run_all.py tau\|margin\|arm\|handback --mssv ...` | TN A, B, C (+C2), E |
 | `python run_all.py ensemble\|jerk\|latency --mssv ...` | Bonus D, F, G |
-| `python run_all.py all --mssv ... [--repair --operator --bonus]` | Chạy lại toàn bộ sau khi sửa code |
+| `python run_all.py all --mssv ... [--repair --operator --bonus]` | Chạy lại phần bắt buộc. `--repair` và `--operator` thêm từng biến thể. `--bonus` chạy cả D, F và G |
 | `python -m pytest -q` | Test TODO |
 | `python verify.py --rerun` | Kiểm tra trước khi nộp |
 

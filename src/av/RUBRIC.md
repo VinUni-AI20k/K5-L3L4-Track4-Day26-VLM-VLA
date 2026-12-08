@@ -5,7 +5,7 @@ Thang 100 điểm, bonus tối đa +10, tổng điểm tối đa 100.
 | Phần | Điểm | Tiêu chí | Bằng chứng |
 |---|---|---|---|
 | **TODO qua test** | 55 | | `python -m pytest -q tests/test_todos.py` |
-| | 3 | TODO 1 · `check_proposal` | `pytest -k todo1` |
+| | 3 | TODO 1 · `check_proposal` | `python -m pytest -k todo1_` |
 | | 3 | TODO 2 · `vote_uncertainty` | `pytest -k todo2` |
 | | 3 | TODO 3 · `ttc` | `pytest -k todo3` |
 | | 7 | TODO 4 · `claim_reasons` (`no_lane`, `lane_occupied`, `ttc`) | `pytest -k todo4` |
@@ -50,5 +50,5 @@ Bài bị giới hạn ở **60 điểm** nếu một trong các điều sau x�
 
 1. Số đo trong báo cáo không khớp với `results.json` hoặc với lần chạy lại của `verify.py --rerun`.
 2. Cấu hình được chọn bằng seed eval (sửa code để chọn trên eval, hoặc chạy lại nhiều lần tới khi eval đẹp mà không ghi lý do).
-3. Sửa tay `results.json` hay `results/*.csv`; sửa hoặc xoá test; sửa `verify.py`, `run_all.py`, `av_lab/world.py`, `av_lab/experiments.py`, `av_lab/scaffold.py` hay `avsim/`.
+3. Sửa tay `results.json` hay `results/*.csv`. Sửa hoặc xoá test, hoặc sửa `verify.py`, `../report_eval.py` (`src/report_eval.py` tính từ gốc repo), `run_all.py`, `av_lab/world.py`, `av_lab/experiments.py`, `av_lab/scaffold.py` hay `avsim/`.
 4. Bộ giám sát đọc `_fault`, `_kind`, xe thật hay `score_drive` (xem [RULES](RULES.md#chỉ-dùng-cảm-biến)).

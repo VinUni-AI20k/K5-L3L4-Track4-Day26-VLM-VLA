@@ -321,10 +321,11 @@ def cmd_check(a):
         except Exception as e:  # noqa: BLE001  -- report, do not crash the checker
             print(f"  [lỗi]  {name}: {type(e).__name__}: {e}")
     try:
-        import mujoco  # noqa: PLC0415
-        print(f"  [ok]   mujoco {mujoco.__version__} (cần cho lệnh arm)")
-    except ImportError:
-        print("  [lỗi]  chưa cài mujoco: pip install -r requirements.txt (cần cho lệnh arm)")
+        from robot_lab import arm_bridge  # noqa: PLC0415, F401
+    except (ImportError, OSError) as exc:
+        sys.exit(f"  [lỗi]  chưa thể chạy arm: {exc}\n"
+                 "Trong môi trường của nhánh Robot, chạy: python -m pip install -r requirements.txt")
+    print("  [ok]   đã import được các thư viện của TN C (MuJoCo, Pillow, SciPy)")
     if a.mssv:
         s = seeds_for(check_mssv(a.mssv))
         print(f"seed của {a.mssv}: tuning {s['tuning']}\n  eval {s['eval']}")

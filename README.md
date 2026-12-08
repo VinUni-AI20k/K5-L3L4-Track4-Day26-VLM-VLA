@@ -41,12 +41,12 @@ Clip tay Franka quay từ phần MuJoCo của nhánh Robot (mô phỏng chép t�
 | Bối cảnh | Toy VLA sinh chunk 8 bước trong phòng 2D có vật cản; tay Franka Panda trong MuJoCo thấy cột qua camera RGB-D | `ToyVLM` (hệ 2, chậm) đề xuất `KEEP / LEFT / RIGHT / SLOW`, `Executor` (hệ 1, 20 Hz) lái trên cao tốc `drive_course` |
 | Bạn viết | Guard theo đoạn quét, độ bất định K mẫu và ACC, vòng kín, hand-back, cắt đoạn takeover, jerk lúc đổi quyền | Guard hợp đồng, quan sát cũ, làn, TTC; cổng τ; vòng kín; hand-back; cắt đoạn takeover; jerk lúc đổi quyền |
 | Thí nghiệm chính | A. Quét τ. B. Quét biên guard. C. Tay Panda: guard điểm / thân / thân + τ, C2 khối bị dời. E. `resume` so với `replan` | A. Quét τ, AUROC theo loại lỗi. B. 6 thiết kế guard. C. Độ trễ hệ 2 × cổng tuổi quan sát. E. `resume` so với `replan` |
-| Số TODO | 10 · 4 thí nghiệm · 3 bonus | 10 · 4 thí nghiệm · 3 bonus |
+| Số TODO | 10 · 4 thí nghiệm chính · 5 mục bonus | 10 · 4 thí nghiệm chính · 3 mục bonus |
 | Bonus | D ensemble học được, F jerk, G trễ đo trên CPU, sửa chunk, operator có lỗi | Giảm tốc thay takeover, D cửa sổ nhãn, F jerk |
-| Cần | numpy, mujoco; tải model Panda một lần (khoảng 33 MB) | numpy, pytest; không cần mạng |
+| Cần | Cài `requirements.txt` (NumPy, pytest, MuJoCo, Pillow, SciPy) và tải model Panda một lần (khoảng 33 MB) | Cài `requirements.txt` (NumPy, pytest). Mô phỏng chạy ngoại tuyến sau khi cài |
 | Nguồn mã | Mô phỏng 2D viết riêng cho lab; tay máy rút gọn từ `track4-sim-resources` | AI20K-AV-SIM (tác giả: anh Mậu Dũng), MIT licence, xem [NOTICE](NOTICE.md) |
 | Rubric | 100: 55 TODO qua test · 10 TN A+B · 10 TN C · 15 TN E · 10 báo cáo, bonus +10 (tối đa 100) | như Robot |
-| Tên repo nộp | `K5-<Level>-Track4-DAY26-HoVaTen-MSSV-ROBOT` | `K5-<Level>-Track4-DAY26-HoVaTen-MSSV-AV` |
+| Tên repo nộp | `K5-<Level>-DAY26-HoVaTen-MSSV-VLMVLA-ROBOT` | `K5-<Level>-DAY26-HoVaTen-MSSV-VLMVLA-AV` |
 
 Gợi ý chọn:
 
@@ -163,7 +163,6 @@ docs/                  bài đọc thảo luận và ảnh bìa
 
 VinUniversity · AI20K · Track 4.
 
-## Góp ý bài lab (30 giây)
+## Góp ý bài lab
 
-- **L3:** mở [Form góp ý K5](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform), chọn **Track 4** và **L3 · Day26**.
-- **L4:** gửi góp ý qua kênh lớp, ghi **L4 · Day26 · Track 4 · VLM/VLA**.
+[Góp ý bài lab](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform)
