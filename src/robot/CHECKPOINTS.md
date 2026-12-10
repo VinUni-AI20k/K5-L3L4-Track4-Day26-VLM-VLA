@@ -5,12 +5,12 @@ Chạy mọi lệnh từ `src/robot/`, trong `.venv` của lab. Lệnh chi tiế
 ## 0:00–0:10 · Cài đặt
 
 - Tạo `.venv`, cài `requirements.txt`, chạy `python run_all.py fetch-models` (một lần, cần mạng).
-- `python run_all.py check` in phiên bản numpy, mujoco và trạng thái TODO.
+- `python run_all.py check` in phiên bản Python, NumPy, trạng thái TODO và xác nhận import được các thư viện của TN C.
 - `python -m pytest -q`: test TODO báo `NotImplementedError`, test bonus `skip`. Đó là trạng thái đúng của bản đề.
 
 ## 0:10–0:50 · Guard · TODO 1–4
 
-- `python -m pytest -q -k "todo1 or todo2 or todo3 or todo4"` PASS.
+- `python -m pytest -q -k "todo1_ or todo2 or todo3 or todo4"` PASS.
 - Vẽ nháp được một chunk mà mọi waypoint đều ngoài vật cản nhưng đoạn nối giữa hai waypoint cắt qua vật cản. Đó là lý do TODO 3 kiểm theo đoạn quét.
 - Giải thích được vì sao chunk sai hợp đồng trả **đúng** `["contract"]`, không thêm lý do khác.
 
@@ -26,7 +26,7 @@ Chạy mọi lệnh từ `src/robot/`, trong `.venv` của lab. Lệnh chi tiế
 
 ## 1:50–2:10 · TN C trên tay Panda
 
-- Đã ghi `predict C`, chạy `arm` (khoảng 20 giây).
+- Đã ghi `predict C` và chạy `arm`. Dành vài phút cho TN C/C2, tuỳ máy.
 - Đọc được vì sao guard điểm vẫn để tay chạm cột, và C2 `resume` so với `replan` khi khối bị dời 4 cm.
 
 ## 2:10–2:35 · Trao quyền và dữ liệu · TODO 8–9 · TN E

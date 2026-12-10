@@ -47,7 +47,7 @@ Seed tuning. Mỗi ô: tới đích / va chạm (trên 5), takeover/lần.
 
 ## 3. Trao quyền và dữ liệu (TN E)
 
-Seed eval. Mỗi ô: tới đích/5, takeover/lần, lỗi trong lượt chạy (`faults_run_mean`).
+Ba điều kiện expert trên seed eval. Mỗi ô: tới đích/5, takeover/lần, lỗi trong lượt chạy (`faults_run_mean`).
 
 | `handback` | Đích dời | Operator | Tới đích | Takeover/lần | Lỗi/lượt |
 |---|---|---|---|---|---|

@@ -5,7 +5,7 @@ Thang 100 điểm, bonus tối đa +10, tổng điểm tối đa 100.
 | Phần | Điểm | Tiêu chí | Bằng chứng |
 |---|---|---|---|
 | **TODO qua test** | 55 | | `python -m pytest -q tests/test_todos.py` |
-| | 3 | TODO 1 · `check_contract` | `pytest -k todo1` |
+| | 3 | TODO 1 · `check_contract` | `python -m pytest -k todo1_` |
 | | 4 | TODO 2 · `limit_reasons` (speed, workspace) | `pytest -k todo2` |
 | | 7 | TODO 3 · khoảng cách đoạn–tròn, va chạm theo đoạn quét | `pytest -k todo3` |
 | | 5 | TODO 4 · `guard` | `pytest -k todo4` |
@@ -24,7 +24,7 @@ Thang 100 điểm, bonus tối đa +10, tổng điểm tối đa 100.
 | | 5 | Bảng 4 thiết kế guard, thiết kế được chọn và số eval; vì sao guard điểm thua guard thân (có phép tính hoặc số `min_clearance`) | mục 2 |
 | | 5 | C2: `resume` so với `replan` khi khối bị dời, có số; nêu được giới hạn của cảm biến (detector ngưỡng màu, sai số bán kính cột) | mục 2 |
 | **TN E · trao quyền và dữ liệu** | 15 | | `handback` trong `results.json` |
-| | 6 | Bảng 5 điều kiện trên seed eval; so `resume` với `replan` theo takeover/lần và lỗi trong lượt chạy, có đối chứng đích không dời | mục 3 |
+| | 6 | Bảng 3 điều kiện expert trên seed eval. So `resume` với `replan` theo takeover/lần và lỗi trong lượt chạy, có đối chứng đích không dời. Hai điều kiện `surrogate` thuộc bonus operator. | mục 3 |
 | | 5 | Cơ chế: vì sao `resume` sau khi đích dời gây thêm takeover; cái giá của `HOLD_STEPS` | mục 3 |
 | | 4 | Dữ liệu: số đoạn takeover mỗi lượt, cách các nhãn quyền này dùng được trong dữ liệu kiểu LeRobot, và một rủi ro của việc học từ chúng | mục 3 |
 | **Báo cáo · tổng hợp** | 10 | | `report/individual/<MSSV>_<HoTen>.md` |
@@ -52,4 +52,4 @@ Bài bị giới hạn ở **60 điểm** nếu một trong các điều sau x�
 
 1. Số đo trong báo cáo không khớp với `results.json` hoặc với lần chạy lại của `verify.py --rerun`.
 2. Cấu hình được chọn bằng seed eval (sửa code để chọn trên eval, hoặc chạy lại nhiều lần tới khi eval đẹp mà không ghi lý do).
-3. Sửa tay `results.json` hay `results/*.csv`; sửa hoặc xoá test; sửa `verify.py`, `run_all.py`, `robot_lab/world.py`, `robot_lab/experiments.py`, `robot_lab/extras.py`, `robot_lab/arm_bridge.py` hay `robot_lab/sim/`.
+3. Sửa tay `results.json` hay `results/*.csv`. Sửa hoặc xoá test, hoặc sửa `verify.py`, `../report_eval.py` (`src/report_eval.py` tính từ gốc repo), `run_all.py`, `robot_lab/world.py`, `robot_lab/experiments.py`, `robot_lab/extras.py`, `robot_lab/arm_bridge.py` hay `robot_lab/sim/`.

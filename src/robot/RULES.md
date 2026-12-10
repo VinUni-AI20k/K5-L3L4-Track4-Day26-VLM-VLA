@@ -4,8 +4,8 @@ Quy tắc chung nằm ở [../../RULES.md](../../RULES.md). Dưới đây là ph
 
 ## Bài cá nhân và kết quả thực nghiệm
 
-- Chỉ sửa `robot_lab/solution.py` (và thêm script vẽ biểu đồ nếu muốn).
-- Không sửa `run_all.py`, `verify.py`, `tests/` hay các file "given": `robot_lab/world.py`, `experiments.py`, `extras.py`, `arm_bridge.py`, `robot_lab/sim/`. Không đổi lưới quét (`TAUS`, `MARGINS`, `ARM_SETTINGS`, `D_TAUS`, `G_EXEC`, `FAULT_RATE`), số seed hay quy tắc `choose`.
+- Sửa `robot_lab/solution.py` để làm các TODO. Có thể dùng script vẽ biểu đồ trên máy cá nhân. Giữ script đó ngoài commit nộp và ghi kết quả liên quan vào báo cáo.
+- Không sửa `run_all.py`, `verify.py`, `../report_eval.py`, `tests/` hay các file "given": `robot_lab/world.py`, `experiments.py`, `extras.py`, `arm_bridge.py`, `robot_lab/sim/`. Không đổi lưới quét (`TAUS`, `MARGINS`, `ARM_SETTINGS`, `D_TAUS`, `G_EXEC`, `FAULT_RATE`), số seed hay quy tắc `choose`.
 - Muốn thử thêm (ví dụ τ khác, tỉ lệ lỗi khác) thì gọi `robot_lab.experiments` trong một script riêng, ghi lệnh và số vào báo cáo, ghi rõ đó là thí nghiệm thêm.
 - Ghi dự đoán bằng `run_all.py predict` trước khi chạy thí nghiệm. Không xoá hay viết lại `results.json` để đổi dự đoán.
 - Chọn cấu hình trên seed tuning, báo số trên seed eval. Chạy lại một thí nghiệm sau khi đã xem kết quả eval thì phải ghi lý do trong báo cáo. `results/runs.csv` lưu thứ tự các lệnh.

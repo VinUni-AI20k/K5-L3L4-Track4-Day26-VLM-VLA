@@ -4,7 +4,7 @@ Bài nộp cá nhân. [Cách fork và clone](README.md#bắt-đầu).
 
 ## Tên repo
 
-`K5-<Level>-Track4-DAY26-HoVaTen-MSSV-ROBOT` hoặc `K5-<Level>-Track4-DAY26-HoVaTen-MSSV-AV`, theo nhánh đã làm.
+`K5-<Level>-DAY26-HoVaTen-MSSV-VLMVLA-ROBOT` hoặc `K5-<Level>-DAY26-HoVaTen-MSSV-VLMVLA-AV`, theo nhánh đã làm.
 
 Chọn `L3` hoặc `L4` theo lớp. Dùng họ tên không dấu, không khoảng trắng và MSSV của bạn.
 

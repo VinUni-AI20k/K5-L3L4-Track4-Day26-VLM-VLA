@@ -5,12 +5,12 @@ Chạy mọi lệnh từ `src/av/`, trong `.venv` của lab. Lệnh chi tiết �
 ## 0:00–0:05 · Cài đặt
 
 - Tạo `.venv`, cài `requirements.txt` (chỉ numpy và pytest).
-- `python run_all.py check --mssv 2xxxxxxx` in phiên bản numpy và trạng thái TODO.
+- `python run_all.py check` in phiên bản Python, NumPy và trạng thái TODO.
 - `python -m pytest -q`: test TODO báo `NotImplementedError`, test bonus `skip`. Đó là trạng thái đúng của bản đề.
 
 ## 0:05–0:50 · Guard · TODO 1–5
 
-- `python -m pytest -q -k "todo1 or todo2 or todo3 or todo4 or todo5"` PASS.
+- `python -m pytest -q -k "todo1_ or todo2 or todo3 or todo4 or todo5"` PASS.
 - Nói được vì sao `no_lane` trả một mình, còn `lane_occupied` chỉ xét khi đề xuất đổi làn.
 - Giải thích được vì sao đề xuất sai hợp đồng trả **đúng** `["contract"]`, không thêm lý do khác.
 
