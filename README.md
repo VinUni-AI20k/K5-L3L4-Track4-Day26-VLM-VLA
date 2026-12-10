@@ -165,4 +165,5 @@ VinUniversity · AI20K · Track 4.
 
 ## Góp ý bài lab
 
-[Góp ý bài lab](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform)
+- **L3:** mở [Form góp ý K5](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform), chọn **Track 4** và **L3 · Day26**.
+- **L4:** form chưa có mục L4 · Day26. Gửi góp ý qua kênh lớp, ghi **L4 · Day26 · Track 4 · VLM/VLA**.
